@@ -86,7 +86,7 @@ export default function VisionValuesPage() {
               ] as const
             ).map(([en, hi], i) => (
               <li key={en} className="bg-card px-5 py-6">
-                <span className="font-heading text-heading-lg text-gold-500">0{i + 1}</span>
+                <span className="font-heading text-heading-lg text-gold-600">0{i + 1}</span>
                 <p className="mt-2 text-heading-sm font-semibold text-ink-900">
                   <Bi en={en} hi={hi} />
                 </p>

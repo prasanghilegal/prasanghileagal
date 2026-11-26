@@ -5,7 +5,8 @@ import { pageMetadata } from '@/lib/site-config'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Privacy Policy',
-  description: 'How PraSanghi handles personal information submitted through this website.',
+  description:
+    'How PraSanghi – The Legal Ladder LLP collects, uses and retains personal information submitted through this website, how cookies are used, and your rights over your data.',
   path: '/privacy-policy',
 })
 

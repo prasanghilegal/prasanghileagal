@@ -1,44 +1,68 @@
 'use server'
 
+import { headers } from 'next/headers'
 import { z } from 'zod'
 import { firmContact } from '@/lib/site-config'
 import { MAX_CV_BYTES, CV_ACCEPTED_TYPES } from '@/lib/form-limits'
+import { clientIp, createRateLimiter, detectCvKind, safeCvFilename, singleLine } from '@/lib/form-security'
 
 // Delivery: Resend (https://resend.com) REST API — no SDK dependency.
 // Required env (Vercel → Settings → Environment Variables):
 //   RESEND_API_KEY      — API key from the Resend dashboard
 //   MAIL_FROM           — a sender on a domain verified in Resend, e.g.
-//                         "PraSanghi Website <website@prasanghilegal.com>"
+//                         "PraSanghi Website <office@prasanghilegal.com>"
 // Optional:
-//   MAIL_TO             — defaults to contact@prasanghilegal.com (client note p.15)
+//   MAIL_TO             — defaults to firmContact.email (site-config.ts)
 //   TURNSTILE_SECRET_KEY — enables Cloudflare Turnstile verification on careers
 
 export type SendResult = { ok: true } | { ok: false; error: string }
 
 const FALLBACK_ERROR = `We could not send your message just now. Please call ${firmContact.phones[0].display} or write to ${firmContact.email}.`
 
+const RATE_LIMITED_ERROR = `You have sent several messages in a short time. Please wait a few minutes, or call ${firmContact.phones[0].display}.`
+
+// Per client IP: 5 submissions per 10 minutes per form. Backstop: 40 per
+// 10 minutes across all clients on one instance (X-Forwarded-For can be
+// forged outside Vercel). See form-security.ts for the limits of this layer.
+const perIp = { inquiry: createRateLimiter({ limit: 5, windowMs: 10 * 60_000 }), application: createRateLimiter({ limit: 5, windowMs: 10 * 60_000 }) }
+const allClients = createRateLimiter({ limit: 40, windowMs: 10 * 60_000 })
+
+async function allowSubmission(kind: keyof typeof perIp): Promise<boolean> {
+  const h = await headers()
+  const key = clientIp((name) => h.get(name))
+  const ok = perIp[kind](key) && allClients('all')
+  if (!ok) console.warn(`[send-mail] rate limit hit (${kind})`) // no IP / PII in logs
+  return ok
+}
+
+// Single-line fields (they reach the subject or a one-line cell) lose CR/LF
+// and other control characters; the free-text message keeps its newlines.
+const line = (max: number) => z.string().transform(singleLine).pipe(z.string().max(max))
+
 const atLeastOneContact = (v: { phone?: string; email?: string }) =>
   Boolean(v.phone?.trim()) || Boolean(v.email?.trim())
 
 const inquirySchema = z
   .object({
-    name: z.string().trim().min(2).max(120),
-    phone: z.string().trim().max(20).optional().default(''),
+    name: line(120).pipe(z.string().min(2)),
+    phone: line(20).optional().default(''),
     email: z.union([z.email(), z.literal('')]).optional().default(''),
-    topic: z.string().trim().max(160).optional().default(''),
+    topic: line(160).optional().default(''),
     message: z.string().trim().min(10).max(5000),
-    website: z.string().max(0).optional().default(''), // honeypot
+    // Honeypot: any value means a bot. Accepted by the schema so the bot
+    // gets a silent "success" below instead of a hint to retry.
+    website: z.string().max(500).optional().default(''),
   })
   .refine(atLeastOneContact, { message: 'phone-or-email' })
 
 const applicationSchema = z
   .object({
-    name: z.string().trim().min(2).max(120),
-    phone: z.string().trim().max(20).optional().default(''),
+    name: line(120).pipe(z.string().min(2)),
+    phone: line(20).optional().default(''),
     email: z.union([z.email(), z.literal('')]).optional().default(''),
-    role: z.string().trim().min(2).max(160),
-    link: z.string().trim().max(300).optional().default(''),
-    website: z.string().max(0).optional().default(''),
+    role: line(160).pipe(z.string().min(2)),
+    link: line(300).optional().default(''),
+    website: z.string().max(500).optional().default(''),
   })
   .refine(atLeastOneContact, { message: 'phone-or-email' })
 
@@ -48,6 +72,7 @@ function escapeHtml(value: string) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
 }
 
 function rows(fields: Record<string, string>) {
@@ -73,39 +98,53 @@ async function deliver(payload: {
     return { ok: false, error: FALLBACK_ERROR }
   }
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from,
-      to: [process.env.MAIL_TO || firmContact.email],
-      reply_to: payload.replyTo || undefined,
-      subject: payload.subject,
-      html: `<table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">${rows(payload.fields)}</table>`,
-      attachments: payload.attachment ? [payload.attachment] : undefined,
-    }),
-  })
-
-  if (!res.ok) {
-    console.error('[send-mail] Resend error', res.status, await res.text().catch(() => ''))
+  // A network failure or timeout must come back as the friendly fallback,
+  // not an unhandled exception (which the visitor sees as a dead button).
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from,
+        to: [process.env.MAIL_TO || firmContact.email],
+        reply_to: payload.replyTo || undefined,
+        subject: singleLine(payload.subject),
+        html: `<table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">${rows(payload.fields)}</table>`,
+        attachments: payload.attachment ? [payload.attachment] : undefined,
+      }),
+      signal: AbortSignal.timeout(15_000),
+    })
+    if (!res.ok) {
+      // Status only: Resend's error body can echo the submitted content.
+      console.error('[send-mail] Resend error', res.status)
+      return { ok: false, error: FALLBACK_ERROR }
+    }
+    return { ok: true }
+  } catch (err) {
+    console.error('[send-mail] Resend request failed', err instanceof Error ? err.name : 'unknown')
     return { ok: false, error: FALLBACK_ERROR }
   }
-  return { ok: true }
 }
 
 async function verifyTurnstile(token: FormDataEntryValue | null): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY
-  if (!secret) return true // captcha not configured yet — honeypot still applies
-  if (typeof token !== 'string' || !token) return false
-  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-    method: 'POST',
-    body: new URLSearchParams({ secret, response: token }),
-  })
-  const data = (await res.json().catch(() => ({}))) as { success?: boolean }
-  return data.success === true
+  if (!secret) return true // captcha not configured yet — honeypot + rate limit still apply
+  if (typeof token !== 'string' || !token || token.length > 2048) return false
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: new URLSearchParams({ secret, response: token }),
+      signal: AbortSignal.timeout(10_000),
+    })
+    const data = (await res.json().catch(() => ({}))) as { success?: boolean }
+    return data.success === true
+  } catch {
+    return false // fail closed once a secret is configured
+  }
 }
 
 export async function sendInquiry(formData: FormData): Promise<SendResult> {
+  if (!(await allowSubmission('inquiry'))) return { ok: false, error: RATE_LIMITED_ERROR }
   const parsed = inquirySchema.safeParse(Object.fromEntries(formData))
   if (!parsed.success) {
     return { ok: false, error: 'Please check the form: your name, a phone number or email, and a few details of your matter are required.' }
@@ -127,6 +166,7 @@ export async function sendInquiry(formData: FormData): Promise<SendResult> {
 }
 
 export async function sendApplication(formData: FormData): Promise<SendResult> {
+  if (!(await allowSubmission('application'))) return { ok: false, error: RATE_LIMITED_ERROR }
   const parsed = applicationSchema.safeParse(Object.fromEntries(formData))
   if (!parsed.success) {
     return { ok: false, error: 'Please check the form: your name, a phone number or email, and the role you are interested in are required.' }
@@ -144,12 +184,16 @@ export async function sendApplication(formData: FormData): Promise<SendResult> {
     if (cv.size > MAX_CV_BYTES) {
       return { ok: false, error: `Your CV is larger than ${MAX_CV_BYTES / 1024 / 1024} MB.` }
     }
-    if (!CV_ACCEPTED_TYPES.includes(cv.type)) {
+    const bytes = new Uint8Array(await cv.arrayBuffer())
+    // The declared MIME type is a first filter only; the file's own bytes
+    // and its extension decide (form-security.ts detectCvKind).
+    const kind = CV_ACCEPTED_TYPES.includes(cv.type) ? detectCvKind(bytes.subarray(0, 8), cv.name) : null
+    if (!kind) {
       return { ok: false, error: 'Please upload your CV as a PDF or Word document.' }
     }
     attachment = {
-      filename: cv.name.replace(/[^\w.\- ]/g, '_').slice(0, 120),
-      content: Buffer.from(await cv.arrayBuffer()).toString('base64'),
+      filename: safeCvFilename(cv.name, kind),
+      content: Buffer.from(bytes).toString('base64'),
     }
   }
 

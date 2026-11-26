@@ -12,7 +12,9 @@ export function Bi({ en, hi }: BiProps) {
   return (
     <>
       <span className="lang-en">{en}</span>
-      <span className="lang-hi">{hi}</span>
+      {/* lang="hi" tells search engines, screen readers and translators
+          that this run is Hindi, not part of the en-IN document text. */}
+      <span className="lang-hi" lang="hi">{hi}</span>
     </>
   )
 }

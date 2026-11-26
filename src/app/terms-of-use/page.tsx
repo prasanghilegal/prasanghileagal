@@ -5,7 +5,8 @@ import { pageMetadata } from '@/lib/site-config'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Terms of Use',
-  description: 'Terms governing use of the PraSanghi website.',
+  description:
+    'Terms of use for the PraSanghi – The Legal Ladder LLP website: no advocate-client relationship, no legal advice, intellectual property, limitation of liability, governing law and dispute resolution.',
   path: '/terms-of-use',
 })
 

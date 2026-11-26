@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, CheckCircle, Medal, Scales } from '@phosphor-icons/react/dist/ssr'
 import { Breadcrumb } from '@/components/common/breadcrumb'
+import { JsonLd } from '@/components/seo/json-ld'
+import { serviceJsonLd } from '@/lib/structured-data'
 import { AttorneyCard } from '@/components/cards/attorney-card'
 import { PracticeAreaCard } from '@/components/cards/practice-area-card'
 import { CtaBand } from '@/components/common/cta-band'
@@ -59,6 +61,7 @@ export default async function PracticeAreaDetailPage({
 
   return (
     <>
+      <JsonLd data={serviceJsonLd(area)} />
       <Breadcrumb
         segments={[
           { label: 'Practice Areas', labelHi: 'प्रैक्टिस क्षेत्र', href: '/practice-areas' },

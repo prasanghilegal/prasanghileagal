@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/select'
 import { Field, FieldGroup, FieldLabel, FieldError } from '@/components/ui/field'
 import { Bi } from '@/components/i18n/bi'
+import { firmContact } from '@/lib/site-config'
 import { practiceAreaDetails, practiceAreaSlugs } from '@/lib/practice-areas-data'
 import { sendInquiry } from '@/app/actions/send-mail'
 
@@ -64,7 +65,17 @@ export function ContactForm({ defaultPracticeArea = '' }: ContactFormProps) {
     data.set('topic', values.practiceArea ? (practiceAreaDetails[values.practiceArea]?.title ?? values.practiceArea) : '')
     data.set('message', values.message)
     data.set('website', values.website ?? '')
-    const result = await sendInquiry(data)
+    // A transport failure (offline, body too large, server error) throws
+    // instead of returning; without this the button just stops responding.
+    let result: Awaited<ReturnType<typeof sendInquiry>>
+    try {
+      result = await sendInquiry(data)
+    } catch {
+      result = {
+        ok: false,
+        error: `We could not send this just now. Please call ${firmContact.phones[0].display} or write to ${firmContact.email}.`,
+      }
+    }
     if (!result.ok) {
       toast.error(result.error)
       return

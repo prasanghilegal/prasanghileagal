@@ -6,7 +6,8 @@ import { pageMetadata } from '@/lib/site-config'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Affiliated Organisations',
-  description: 'Organisations affiliated with PraSanghi.',
+  description:
+    'Organisations affiliated with PraSanghi – The Legal Ladder LLP: PraSanghi Social Welfare Society, Tiwari Law Chambers, The Samvaad Podcast, Nishtha & Associates and Naya Kadam Samajotthan Samiti.',
   path: '/about/affiliated-organisations',
 })
 

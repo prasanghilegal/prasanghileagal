@@ -84,7 +84,7 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="PraSanghi on LinkedIn (opens in a new tab)"
-              className="text-dark-text-muted hover:text-gold-300"
+              className="-m-2.5 inline-flex size-10 items-center justify-center rounded-full text-dark-text-muted hover:text-gold-300"
             >
               <LinkSimple weight="light" className="size-5" aria-hidden="true" />
             </a>

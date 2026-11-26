@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Field, FieldGroup, FieldLabel, FieldError } from '@/components/ui/field'
 import { Bi } from '@/components/i18n/bi'
+import { firmContact } from '@/lib/site-config'
 import { sendApplication } from '@/app/actions/send-mail'
 import { CV_ACCEPTED_TYPES, MAX_CV_BYTES, MAX_CV_MB } from '@/lib/form-limits'
 
@@ -74,7 +75,17 @@ export function QuickApplyForm() {
     )?.value
     if (token) data.set('cf-turnstile-response', token)
 
-    const result = await sendApplication(data)
+    // A transport failure (offline, body too large, server error) throws
+    // instead of returning; without this the button just stops responding.
+    let result: Awaited<ReturnType<typeof sendApplication>>
+    try {
+      result = await sendApplication(data)
+    } catch {
+      result = {
+        ok: false,
+        error: `We could not send this just now. Please call ${firmContact.phones[0].display} or write to ${firmContact.email}.`,
+      }
+    }
     if (!result.ok) {
       toast.error(result.error)
       return
@@ -155,7 +166,7 @@ export function QuickApplyForm() {
           </FieldLabel>
           <Input
             id="apply-role"
-            placeholder="e.g. Litigation Associate, Regulatory Advisory"
+            placeholder="e.g. Litigation Associate"
             aria-invalid={!!errors.preferredRole}
             {...register('preferredRole')}
           />

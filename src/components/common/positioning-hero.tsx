@@ -202,10 +202,13 @@ export function PositioningHero() {
     <div className="relative">
       <div
         ref={containerRef}
-        className="h-dvh snap-y snap-mandatory overflow-y-auto scroll-smooth"
+        className="scrollbar-hide h-dvh snap-y snap-mandatory overflow-y-auto scroll-smooth"
       >
         {HERO_STATES.map((state, i) => {
           const isDark = state.theme === 'dark'
+          // One <h1> per page: the first slide carries the page headline;
+          // the later slides are sections of the same page, so they get <h2>.
+          const Heading = i === 0 ? 'h1' : 'h2'
           return (
             <section
               key={state.key}
@@ -238,9 +241,9 @@ export function PositioningHero() {
                 // scrollbar was tried and is exactly the confusing thing
                 // to avoid.
                 <div className="flex w-full flex-col gap-6 px-6 py-10 sm:px-12 lg:py-16 lg:pr-64">
-                  <h1 className="max-w-2xl text-balance text-display-lg font-bold">
+                  <Heading className="max-w-2xl text-balance text-display-lg font-bold">
                     <Bi en={state.headline} hi={state.headlineHi} />
-                  </h1>
+                  </Heading>
                   <PracticeAreaGrid items={HERO_GRID_ITEMS} />
                 </div>
               ) : (
@@ -259,9 +262,9 @@ export function PositioningHero() {
                     >
                       <Bi en={state.eyebrow} hi={state.eyebrowHi} />
                     </p>
-                    <h1 className="max-w-xl text-balance text-display-lg font-bold">
+                    <Heading className="max-w-xl text-balance text-display-lg font-bold">
                       <Bi en={state.headline} hi={state.headlineHi} />
-                    </h1>
+                    </Heading>
                     <p
                       className={`max-w-lg text-justify hyphens-auto text-body-lg ${
                         isDark ? 'text-dark-text-muted' : 'text-muted-foreground'

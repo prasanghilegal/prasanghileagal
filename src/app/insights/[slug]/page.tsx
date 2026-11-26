@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { ArrowRight } from '@phosphor-icons/react/dist/ssr'
 import { notFound } from 'next/navigation'
 import { Breadcrumb } from '@/components/common/breadcrumb'
+import { JsonLd } from '@/components/seo/json-ld'
+import { articleJsonLd } from '@/lib/structured-data'
 import { CtaBand } from '@/components/common/cta-band'
 import { InsightCover } from '@/components/common/branded-cover'
 import { Bi } from '@/components/i18n/bi'
@@ -56,6 +58,7 @@ export default async function InsightDetailPage({
 
   return (
     <>
+      <JsonLd data={articleJsonLd(item)} />
       <Breadcrumb
         segments={[
           { label: 'Legal Insights', labelHi: 'विधिक विश्लेषण', href: '/insights' },

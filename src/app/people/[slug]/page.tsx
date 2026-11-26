@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Breadcrumb } from '@/components/common/breadcrumb'
+import { JsonLd } from '@/components/seo/json-ld'
+import { personJsonLd } from '@/lib/structured-data'
 import { PersonProfile } from '@/components/people/person-profile'
 import { people, peopleBySlug } from '@/lib/people-data'
 import { pageMetadata } from '@/lib/site-config'
@@ -35,6 +37,7 @@ export default async function PersonProfilePage({
 
   return (
     <>
+      <JsonLd data={personJsonLd(person)} />
       <Breadcrumb
         segments={[
           { label: 'Our Advocates', labelHi: 'हमारे अधिवक्ता', href: '/people' },

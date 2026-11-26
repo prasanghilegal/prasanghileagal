@@ -108,16 +108,16 @@ export const homeFaqs: FaqItem[] = [
     question: 'Is what I share with the firm kept confidential?',
     questionHi: 'क्या फर्म के साथ साझा की गई जानकारी गोपनीय रखी जाती है?',
     answer:
-      'Yes. The details of work done for clients are strictly confidential and protected by professional privilege. For sensitive or emergency matters you may write directly to director@prasanghilegal.com.',
+      'Yes. The details of work done for clients are strictly confidential and protected by professional privilege. For sensitive or emergency matters you may write directly to prasanghilegal@gmail.com.',
     answerHi:
-      'जी हाँ। मुवक्किलों हेतु किए गए कार्य का विवरण पूर्णतः गोपनीय एवं व्यावसायिक विशेषाधिकार द्वारा संरक्षित है। संवेदनशील अथवा आपात विषयों हेतु आप सीधे director@prasanghilegal.com पर लिख सकते हैं।',
+      'जी हाँ। मुवक्किलों हेतु किए गए कार्य का विवरण पूर्णतः गोपनीय एवं व्यावसायिक विशेषाधिकार द्वारा संरक्षित है। संवेदनशील अथवा आपात विषयों हेतु आप सीधे prasanghilegal@gmail.com पर लिख सकते हैं।',
   },
   {
     question: 'How do I get started?',
     questionHi: 'मैं आरंभ कैसे करूँ?',
     answer:
-      'Call +91 96170 50000, write to contact@prasanghilegal.com, or send the details through the Contact page. We will set up a consultation — at our Indore office, online, or at your doorstep.',
+      'Call +91 96170 50000, write to prasanghilegal@gmail.com, or send the details through the Contact page. We will set up a consultation — at our Indore office, online, or at your doorstep.',
     answerHi:
-      '+91 96170 50000 पर कॉल करें, contact@prasanghilegal.com पर लिखें, अथवा संपर्क पृष्ठ के माध्यम से विवरण भेजें। हम परामर्श निर्धारित करेंगे — इंदौर कार्यालय में, ऑनलाइन, अथवा आपके द्वार पर।',
+      '+91 96170 50000 पर कॉल करें, prasanghilegal@gmail.com पर लिखें, अथवा संपर्क पृष्ठ के माध्यम से विवरण भेजें। हम परामर्श निर्धारित करेंगे — इंदौर कार्यालय में, ऑनलाइन, अथवा आपके द्वार पर।',
   },
 ]

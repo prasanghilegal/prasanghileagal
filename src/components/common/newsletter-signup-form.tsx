@@ -29,8 +29,9 @@ export function NewsletterSignupForm() {
     defaultValues: { email: '' },
   })
 
-  function onSubmit(values: NewsletterValues) {
-    console.log('Newsletter signup (not yet wired to a mailing list):', values)
+  // Not yet wired to a mailing list (see note above). The address is
+  // deliberately not logged or stored anywhere until it is.
+  function onSubmit() {
     toast.success(
       <Bi
         en="Thank you for subscribing. You will receive our updates going forward."

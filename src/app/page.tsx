@@ -15,6 +15,15 @@ import { Button } from "@/components/ui/button";
 import { peopleBySlug } from "@/lib/people-data";
 import { insights } from "@/lib/insights-data";
 import { homeFaqs } from "@/lib/faq-data";
+import { JsonLd } from "@/components/seo/json-ld";
+import { websiteJsonLd } from "@/lib/structured-data";
+import type { Metadata } from "next";
+
+// Title, description and Open Graph come from the root layout; only the
+// canonical is page-specific (it is deliberately not set in the layout).
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   const founder = peopleBySlug["rajwardhan-gawde"];
@@ -22,6 +31,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={websiteJsonLd()} />
       <PositioningHero />
 
       <section className="mx-auto max-w-7xl px-6 py-12">
@@ -129,7 +139,8 @@ export default function HomePage() {
           </div>
 
           <div className="mt-14 text-center">
-            <Button asChild size="lg" variant="outline">
+            {/* The label is longer than a 320–375px screen, so it may wrap. */}
+            <Button asChild size="lg" variant="outline" className="h-auto min-h-11 py-2.5 whitespace-normal">
               <Link href="/practice-areas/legal-drafting-documentation">
                 <Bi
                   en="Learn More About Legal Drafting & Documentation"

@@ -10,34 +10,36 @@ function url(path: string) {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
-
+  // lastModified is only set where a real date exists (insights and
+  // initiatives). Stamping every static page with the build time tells
+  // search engines everything changed on every deploy, which teaches them
+  // to ignore the field.
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: url('/'), lastModified: now, changeFrequency: 'weekly', priority: 1 },
-    { url: url('/practice-areas'), lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: url('/about'), lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: url('/about/vision-values'), lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: url('/about/leadership'), lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: url('/'), changeFrequency: 'weekly', priority: 1 },
+    { url: url('/practice-areas'), changeFrequency: 'weekly', priority: 0.9 },
+    { url: url('/about'), changeFrequency: 'monthly', priority: 0.7 },
+    { url: url('/about/vision-values'), changeFrequency: 'monthly', priority: 0.5 },
+    { url: url('/about/leadership'), changeFrequency: 'monthly', priority: 0.5 },
     {
       url: url('/about/affiliated-organisations'),
-      lastModified: now,
+     
       changeFrequency: 'monthly',
       priority: 0.4,
     },
-    { url: url('/people'), lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: url('/insights'), lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: url('/social-initiatives'), lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: url('/careers'), lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: url('/media'), lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
-    { url: url('/contact'), lastModified: now, changeFrequency: 'yearly', priority: 0.6 },
-    { url: url('/privacy-policy'), lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
-    { url: url('/terms-of-use'), lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
-    { url: url('/disclaimer'), lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
+    { url: url('/people'), changeFrequency: 'monthly', priority: 0.7 },
+    { url: url('/insights'), changeFrequency: 'weekly', priority: 0.8 },
+    { url: url('/social-initiatives'), changeFrequency: 'monthly', priority: 0.6 },
+    { url: url('/careers'), changeFrequency: 'monthly', priority: 0.5 },
+    { url: url('/media'), changeFrequency: 'monthly', priority: 0.4 },
+    { url: url('/contact'), changeFrequency: 'yearly', priority: 0.6 },
+    { url: url('/privacy-policy'), changeFrequency: 'yearly', priority: 0.2 },
+    { url: url('/terms-of-use'), changeFrequency: 'yearly', priority: 0.2 },
+    { url: url('/disclaimer'), changeFrequency: 'yearly', priority: 0.2 },
   ]
 
   const practiceAreaRoutes: MetadataRoute.Sitemap = practiceAreaSlugs.map((slug) => ({
     url: url(`/practice-areas/${slug}`),
-    lastModified: now,
+   
     changeFrequency: 'monthly',
     priority: 0.8,
   }))
@@ -58,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const peopleRoutes: MetadataRoute.Sitemap = people.map((person) => ({
     url: url(`/people/${person.slug}`),
-    lastModified: now,
+   
     changeFrequency: 'monthly',
     priority: 0.5,
   }))

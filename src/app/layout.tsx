@@ -9,6 +9,7 @@ import { ConsentedAnalytics } from "@/components/compliance/consented-analytics"
 import { Toaster } from "@/components/ui/sonner";
 import { siteDescription, siteName, siteTagline, siteUrl } from "@/lib/site-config";
 import { organizationJsonLd } from "@/lib/structured-data";
+import { JsonLd } from "@/components/seo/json-ld";
 import "./globals.css";
 
 // `true` plays the splash loader once per browser session (production).
@@ -23,13 +24,11 @@ export const metadata: Metadata = {
     template: `%s — ${siteName}`,
   },
   description: siteDescription,
-  alternates: {
-    canonical: "/",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  // No canonical or robots here on purpose: both are inherited by every
+  // route that doesn't override them, which gave the 404 page a canonical
+  // pointing at the homepage and a contradictory "index, follow" next to
+  // Next's own "noindex". Indexable is the default; each page sets its own
+  // canonical via pageMetadata() (the homepage in app/page.tsx).
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -72,7 +71,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           // silences only that false positive for this one node — see
           // https://react.dev/link/hydration-mismatch.
           suppressHydrationWarning
-          // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{
             __html:
               "try{var l=localStorage.getItem('prasanghi-lang');if(l==='hi'){document.documentElement.setAttribute('data-lang','hi');document.documentElement.setAttribute('lang','hi');}if(localStorage.getItem('prasanghi-theme')==='classic'){document.documentElement.setAttribute('data-theme','classic');}}catch(e){}" + (SPLASH_ONCE_PER_SESSION ? "try{if(sessionStorage.getItem('prasanghi-splash')){document.documentElement.setAttribute('data-splash-seen','');}else{sessionStorage.setItem('prasanghi-splash','1');}}catch(e){}" : ""),
@@ -80,11 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <script
-          type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
-        />
+        <JsonLd data={organizationJsonLd()} />
         <SplashLoader />
         <BciDisclaimerModal />
         <SiteHeader />

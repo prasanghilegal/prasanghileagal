@@ -4,11 +4,21 @@ import type { Metadata } from 'next'
 // metadata, so layout.tsx, sitemap.ts, robots.ts, and per-page
 // generateMetadata calls never drift out of sync with each other.
 //
-// NEXT_PUBLIC_SITE_URL should be set once a custom domain is live; until
-// then this falls back to the production Vercel URL so links, the
-// sitemap, and Open Graph tags are still correct.
+// Resolution order:
+//   1. NEXT_PUBLIC_SITE_URL — set this in Vercel (the canonical origin;
+//      change it when the custom domain goes live).
+//   2. VERCEL_PROJECT_PRODUCTION_URL — Vercel's system variable for the
+//      project's production domain, so a deploy without (1) still
+//      canonicalises to its own production host instead of a hardcoded
+//      domain belonging to a different project.
+//   3. localhost for local builds.
+// Only used server-side (metadata, sitemap, robots, JSON-LD), all of
+// which are generated at build time, so non-public env vars are fine.
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://prasanghi-llp-web.vercel.app'
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'http://localhost:3511')
 ).replace(/\/$/, '')
 
 export const siteName = 'PraSanghi'
@@ -31,11 +41,20 @@ export const firmContact = {
     { display: '+91 97139 77121', dial: '+919713977121' },
     { display: '+91 89650 66666', dial: '+918965066666' },
   ],
-  email: 'contact@prasanghilegal.com',
+  // The @prasanghilegal.com mailboxes don't exist yet (Nov 2026), so every
+  // address on the site is the Gmail inbox the forms also deliver to. When
+  // the domain mailboxes are live, restore the three-address list:
+  //   contact@  — Regular contact and appointments / सामान्य संपर्क एवं भेंट-समय
+  //   support@  — Grievances and issues / शिकायत एवं समस्याएँ
+  //   director@ — Emergency or confidential use only / केवल आपात अथवा गोपनीय विषयों हेतु
+  // and update faq-data.ts and careers/page.tsx, which also mention it.
+  email: 'prasanghilegal@gmail.com',
   emails: [
-    { address: 'contact@prasanghilegal.com', purpose: 'Regular contact and appointments', purposeHi: 'सामान्य संपर्क एवं भेंट-समय' },
-    { address: 'support@prasanghilegal.com', purpose: 'Grievances and issues', purposeHi: 'शिकायत एवं समस्याएँ' },
-    { address: 'director@prasanghilegal.com', purpose: 'Emergency or confidential use only', purposeHi: 'केवल आपात अथवा गोपनीय विषयों हेतु' },
+    {
+      address: 'prasanghilegal@gmail.com',
+      purpose: 'Enquiries, appointments, grievances and confidential matters',
+      purposeHi: 'सामान्य संपर्क, भेंट-समय, शिकायत एवं गोपनीय विषय',
+    },
   ],
   associateCities: ['Delhi', 'Mumbai', 'Lucknow', 'Jabalpur', 'Gwalior', 'Ahmedabad', 'Jaipur', 'Bilaspur'],
 } as const

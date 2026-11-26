@@ -10,7 +10,8 @@ import { siteImages } from '@/lib/site-images'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Legal Insights',
-  description: 'Legal updates, articles, and analysis from PraSanghi.',
+  description:
+    'Plain-language guides to Indian law from PraSanghi: cheque bounce under Section 138, RERA homebuyer remedies, consumer complaints, the DPDP Act, trademark and Udyam registration, and more.',
   path: '/insights',
 })
 

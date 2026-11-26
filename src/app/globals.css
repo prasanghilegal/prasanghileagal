@@ -147,11 +147,14 @@ html[data-theme='classic'][data-lang='hi'] {
   --radius-4xl: calc(var(--radius) * 2.6);
 
   /* Type scale — design/typography.md §2 */
-  --text-display-xl: 4rem;
+  /* Display and large-heading sizes are fluid: the desktop values are the
+     maxima (unchanged from typography.md), and they ease down on phones,
+     where a fixed 44px h1 ran article titles to six lines at 375px. */
+  --text-display-xl: clamp(2.5rem, 1.6rem + 3.8vw, 4rem);
   --text-display-xl--line-height: 1.05;
-  --text-display-lg: 2.75rem;
+  --text-display-lg: clamp(2.125rem, 1.6rem + 2.2vw, 2.75rem);
   --text-display-lg--line-height: 1.1;
-  --text-heading-lg: 2rem;
+  --text-heading-lg: clamp(1.625rem, 1.35rem + 1.2vw, 2rem);
   --text-heading-lg--line-height: 1.2;
   --text-heading-md: 1.5rem;
   --text-heading-md--line-height: 1.3;

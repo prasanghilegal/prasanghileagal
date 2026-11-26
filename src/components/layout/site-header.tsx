@@ -33,8 +33,8 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-6">
-        <Link href="/" aria-label="PraSanghi — home" className="flex h-12 shrink-0 items-center sm:h-14">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6 xl:gap-3">
+        <Link href="/" aria-label="PraSanghi — home" className="flex h-10 shrink-0 items-center min-[400px]:h-12 sm:h-14">
           <BrandLogo className="h-full" priority />
         </Link>
 
@@ -93,8 +93,10 @@ export function SiteHeader() {
           </NavigationMenuList>
         </NavigationMenu>
 
-        <div className="hidden items-center gap-3 xl:flex">
-          <Button asChild>
+        <div className="hidden items-center gap-2 xl:flex">
+          {/* px-3, not the default px-4: at 1280px (1265px of layout beside a
+              Windows scrollbar) the bar is exactly full. */}
+          <Button asChild className="px-3">
             <Link href="/contact">
               <Bi en="Schedule a Consultation" hi="परामर्श निर्धारित करें" />
             </Link>
@@ -103,7 +105,13 @@ export function SiteHeader() {
           <LanguageToggle />
         </div>
 
+        {/* Below sm the logo + three controls don't fit 320–375px, so the
+            colour-theme toggle moves into the menu sheet and the language
+            toggle (needed by Hindi readers on every page) stays in the bar,
+            with the menu button last at the thumb-side edge. */}
         <div className="flex items-center gap-2 xl:hidden">
+          <ThemeToggle className="hidden sm:flex" />
+          <LanguageToggle />
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
               <Button
@@ -153,11 +161,15 @@ export function SiteHeader() {
                     <Bi en="Schedule a Consultation" hi="परामर्श निर्धारित करें" />
                   </Link>
                 </Button>
+                <div className="mt-6 flex items-center justify-between border-t border-border pt-4 sm:hidden">
+                  <span className="text-body-sm text-muted-foreground">
+                    <Bi en="Colour theme" hi="रंग थीम" />
+                  </span>
+                  <ThemeToggle />
+                </div>
               </nav>
             </SheetContent>
           </Sheet>
-          <ThemeToggle />
-          <LanguageToggle />
         </div>
       </div>
     </header>

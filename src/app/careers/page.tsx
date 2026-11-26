@@ -13,7 +13,8 @@ import { siteImages } from '@/lib/site-images'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Careers',
-  description: 'Careers and internship opportunities at PraSanghi.',
+  description:
+    'Careers at PraSanghi – The Legal Ladder LLP: year-round openings for Associates, Senior Associates and Interns in litigation, corporate, regulatory and dispute-resolution work at Indore and Sardarpur.',
   path: '/careers',
 })
 
@@ -75,7 +76,7 @@ export default function CareersPage() {
             />
           </p>
           <Button asChild size="lg" variant="outline" className="mt-6">
-            <a href="mailto:contact@prasanghilegal.com?subject=Careers%20application">
+            <a href="mailto:prasanghilegal@gmail.com?subject=Careers%20application">
               <Bi en="Email Us Directly" hi="हमें सीधे ईमेल करें" />
             </a>
           </Button>
