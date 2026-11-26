@@ -233,14 +233,18 @@ export function PositioningHero() {
                 // — removing it puts the stepper's white text directly on
                 // top of a card's white title, an actual legibility bug,
                 // not a style preference. Deliberately NOT height-capped
-                // like the other 3 states: with 15 services there's no
+                // like the other 3 states: with 19 services there's no
                 // fitting "one screen, no scrolling" honestly, so this
                 // section grows taller than the viewport and scrolls as
                 // part of the single page scroll (the outer snap container
                 // handles that natively) — a nested scrollbar-inside-a-
                 // scrollbar was tried and is exactly the confusing thing
                 // to avoid.
-                <div className="flex w-full flex-col gap-6 px-6 py-10 sm:px-12 lg:py-16 lg:pr-64">
+                <div className="flex w-full flex-col gap-6 px-6 pt-10 pb-30 sm:px-12 lg:pt-16 lg:pb-36 lg:pr-64">
+                  {/* Extra bottom padding (pb-10 + 5rem / lg:pb-16 + 5rem):
+                      the snap container is 100dvh tall but starts below the
+                      80px site header, so its last 80px sits under the
+                      fold. Without it the bottom row of services was cut. */}
                   <Heading className="max-w-2xl text-balance text-display-lg font-bold">
                     <Bi en={state.headline} hi={state.headlineHi} />
                   </Heading>
