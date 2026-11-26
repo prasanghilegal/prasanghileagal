@@ -2,7 +2,7 @@
 
 import { useState, type BaseSyntheticEvent } from 'react'
 import Script from 'next/script'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
@@ -14,24 +14,42 @@ import { Bi } from '@/components/i18n/bi'
 import { firmContact } from '@/lib/site-config'
 import { sendApplication } from '@/app/actions/send-mail'
 import { CV_ACCEPTED_TYPES, MAX_CV_BYTES, MAX_CV_MB } from '@/lib/form-limits'
+import { PhoneInput } from '@/components/common/phone-input'
+import {
+  DEFAULT_PHONE_COUNTRY,
+  LINK_HINT,
+  NAME_HINT,
+  OWN_EMAIL_HINT,
+  composePhone,
+  isFirmEmail,
+  isHttpUrl,
+  isPlausibleName,
+  normalizePhone,
+  phoneHint,
+  type PhoneCountry,
+} from '@/lib/contact-validation'
 
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
 
+// Same rules the server applies (lib/contact-validation.ts).
 const quickApplySchema = z
   .object({
-    name: z.string().trim().min(2, 'Please enter your full name.'),
-    email: z.union([z.email('Please enter a valid email address.'), z.literal('')]),
-    phone: z
-      .string()
-      .trim()
-      .refine((v) => v === '' || /^[+\d][\d\s-]{8,18}$/.test(v), 'Please enter a valid phone number.'),
+    name: z.string().trim().refine(isPlausibleName, NAME_HINT),
+    email: z
+      .union([z.email('Please enter a valid email address.'), z.literal('')])
+      .refine((v) => !isFirmEmail(v), OWN_EMAIL_HINT),
+    phoneCountry: z.string(),
+    phone: z.string().trim(),
     preferredRole: z.string().trim().min(2, 'Let us know the role or area you are interested in.'),
-    linkedinOrCv: z.string().trim(),
+    linkedinOrCv: z.string().trim().refine(isHttpUrl, LINK_HINT),
     website: z.string().optional(),
   })
-  .refine((v) => v.email !== '' || v.phone !== '', {
-    path: ['email'],
-    message: 'Please give either an email address or a phone number.',
+  .superRefine((v, ctx) => {
+    if (v.email === '' && v.phone === '') {
+      ctx.addIssue({ code: 'custom', path: ['email'], message: 'Please give either an email address or a phone number.' })
+    } else if (v.phone !== '' && !normalizePhone(composePhone(v.phoneCountry as PhoneCountry, v.phone))) {
+      ctx.addIssue({ code: 'custom', path: ['phone'], message: phoneHint(v.phoneCountry as PhoneCountry) })
+    }
   })
 
 type QuickApplyValues = z.infer<typeof quickApplySchema>
@@ -42,7 +60,15 @@ export function QuickApplyForm() {
 
   const form = useForm<QuickApplyValues>({
     resolver: zodResolver(quickApplySchema),
-    defaultValues: { name: '', email: '', phone: '', preferredRole: '', linkedinOrCv: '', website: '' },
+    defaultValues: {
+      name: '',
+      email: '',
+      phoneCountry: DEFAULT_PHONE_COUNTRY,
+      phone: '',
+      preferredRole: '',
+      linkedinOrCv: '',
+      website: '',
+    },
   })
 
   function onCvChange(file: File | null) {
@@ -65,7 +91,7 @@ export function QuickApplyForm() {
     const data = new FormData()
     data.set('name', values.name)
     data.set('email', values.email)
-    data.set('phone', values.phone)
+    data.set('phone', composePhone(values.phoneCountry as PhoneCountry, values.phone))
     data.set('role', values.preferredRole)
     data.set('link', values.linkedinOrCv)
     data.set('website', values.website ?? '')
@@ -106,8 +132,10 @@ export function QuickApplyForm() {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors, isSubmitting },
   } = form
+  const phoneCountry = useWatch({ control, name: 'phoneCountry' }) as PhoneCountry
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="relative">
@@ -130,7 +158,7 @@ export function QuickApplyForm() {
           />
         </p>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4">
           <Field data-invalid={!!errors.email}>
             <FieldLabel htmlFor="apply-email">
               <Bi en="Email" hi="ईमेल" />
@@ -149,12 +177,12 @@ export function QuickApplyForm() {
             <FieldLabel htmlFor="apply-phone">
               <Bi en="Phone Number" hi="फ़ोन नंबर" />
             </FieldLabel>
-            <Input
+            <PhoneInput
               id="apply-phone"
-              type="tel"
-              className="text-base sm:text-sm"
-              aria-invalid={!!errors.phone}
-              {...register('phone')}
+              country={register('phoneCountry')}
+              number={register('phone')}
+              selectedCountry={phoneCountry}
+              invalid={!!errors.phone}
             />
             <FieldError errors={errors.phone ? [errors.phone] : undefined} />
           </Field>
@@ -198,11 +226,19 @@ export function QuickApplyForm() {
           {cvError ? <FieldError>{cvError}</FieldError> : null}
         </Field>
 
-        <Field>
+        <Field data-invalid={!!errors.linkedinOrCv}>
           <FieldLabel htmlFor="apply-link">
             <Bi en="LinkedIn Profile or CV Link (optional)" hi="लिंक्डइन प्रोफ़ाइल अथवा सीवी लिंक (वैकल्पिक)" />
           </FieldLabel>
-          <Input id="apply-link" placeholder="https://" {...register('linkedinOrCv')} />
+          <Input
+            id="apply-link"
+            type="url"
+            inputMode="url"
+            placeholder="https://"
+            aria-invalid={!!errors.linkedinOrCv}
+            {...register('linkedinOrCv')}
+          />
+          <FieldError errors={errors.linkedinOrCv ? [errors.linkedinOrCv] : undefined} />
         </Field>
 
         <input

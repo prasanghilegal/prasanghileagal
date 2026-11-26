@@ -5,6 +5,19 @@ import { z } from 'zod'
 import { firmContact } from '@/lib/site-config'
 import { MAX_CV_BYTES, CV_ACCEPTED_TYPES } from '@/lib/form-limits'
 import { clientIp, createRateLimiter, detectCvKind, safeCvFilename, singleLine } from '@/lib/form-security'
+import {
+  LINK_HINT,
+  MESSAGE_HINT,
+  NAME_HINT,
+  OWN_EMAIL_HINT,
+  PHONE_HINT,
+  isFirmEmail,
+  isHttpUrl,
+  isMeaningfulMessage,
+  isPlausibleName,
+  normalizePhone,
+} from '@/lib/contact-validation'
+import { receivedAt, renderNotification, type NotificationEmail } from '@/lib/email-template'
 
 // Delivery: Resend (https://resend.com) REST API — no SDK dependency.
 // Required env (Vercel → Settings → Environment Variables):
@@ -39,55 +52,43 @@ async function allowSubmission(kind: keyof typeof perIp): Promise<boolean> {
 // and other control characters; the free-text message keeps its newlines.
 const line = (max: number) => z.string().transform(singleLine).pipe(z.string().max(max))
 
-const atLeastOneContact = (v: { phone?: string; email?: string }) =>
-  Boolean(v.phone?.trim()) || Boolean(v.email?.trim())
-
-const inquirySchema = z
-  .object({
-    name: line(120).pipe(z.string().min(2)),
-    phone: line(20).optional().default(''),
-    email: z.union([z.email(), z.literal('')]).optional().default(''),
-    topic: line(160).optional().default(''),
-    message: z.string().trim().min(10).max(5000),
-    // Honeypot: any value means a bot. Accepted by the schema so the bot
-    // gets a silent "success" below instead of a hint to retry.
-    website: z.string().max(500).optional().default(''),
-  })
-  .refine(atLeastOneContact, { message: 'phone-or-email' })
-
-const applicationSchema = z
-  .object({
-    name: line(120).pipe(z.string().min(2)),
-    phone: line(20).optional().default(''),
-    email: z.union([z.email(), z.literal('')]).optional().default(''),
-    role: line(160).pipe(z.string().min(2)),
-    link: line(300).optional().default(''),
-    website: z.string().max(500).optional().default(''),
-  })
-  .refine(atLeastOneContact, { message: 'phone-or-email' })
-
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;')
+// Shape and size only; the data-quality rules (real phone number, a name,
+// a message that says something) run in checkContact() so each failure can
+// return the same specific message the browser form shows.
+const contactFields = {
+  name: line(120),
+  phone: line(30).optional().default(''),
+  email: z.union([z.email(), z.literal('')]).optional().default(''),
+  // Honeypot: any value means a bot. Accepted by the schema so the bot
+  // gets a silent "success" below instead of a hint to retry.
+  website: z.string().max(500).optional().default(''),
 }
 
-function rows(fields: Record<string, string>) {
-  return Object.entries(fields)
-    .filter(([, v]) => v)
-    .map(
-      ([k, v]) =>
-        `<tr><td style="padding:6px 12px;font-weight:600;vertical-align:top">${escapeHtml(k)}</td><td style="padding:6px 12px;white-space:pre-wrap">${escapeHtml(v)}</td></tr>`
-    )
-    .join('')
+const inquirySchema = z.object({
+  ...contactFields,
+  topic: line(160).optional().default(''),
+  message: z.string().trim().max(5000),
+})
+
+const applicationSchema = z.object({
+  ...contactFields,
+  role: line(160).pipe(z.string().min(2)),
+  link: line(300).optional().default(''),
+})
+
+/** Returns the first problem as a visitor-facing message, or the cleaned phone. */
+function checkContact(v: { name: string; phone: string; email: string }): { error: string } | { phone: string } {
+  if (!isPlausibleName(v.name)) return { error: NAME_HINT }
+  if (!v.phone && !v.email) return { error: 'Please give either a phone number or an email address.' }
+  if (v.email && isFirmEmail(v.email)) return { error: OWN_EMAIL_HINT }
+  if (!v.phone) return { phone: '' }
+  const phone = normalizePhone(v.phone)
+  return phone ? { phone } : { error: PHONE_HINT }
 }
 
 async function deliver(payload: {
   subject: string
-  fields: Record<string, string>
+  email: NotificationEmail
   replyTo?: string
   attachment?: { filename: string; content: string }
 }): Promise<SendResult> {
@@ -100,6 +101,7 @@ async function deliver(payload: {
 
   // A network failure or timeout must come back as the friendly fallback,
   // not an unhandled exception (which the visitor sees as a dead button).
+  const { html, text } = renderNotification(payload.email)
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -109,7 +111,8 @@ async function deliver(payload: {
         to: [process.env.MAIL_TO || firmContact.email],
         reply_to: payload.replyTo || undefined,
         subject: singleLine(payload.subject),
-        html: `<table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">${rows(payload.fields)}</table>`,
+        html,
+        text,
         attachments: payload.attachment ? [payload.attachment] : undefined,
       }),
       signal: AbortSignal.timeout(15_000),
@@ -152,15 +155,24 @@ export async function sendInquiry(formData: FormData): Promise<SendResult> {
   const v = parsed.data
   if (v.website) return { ok: true } // bot — silently accept
 
+  const contact = checkContact(v)
+  if ('error' in contact) return { ok: false, error: contact.error }
+  if (!isMeaningfulMessage(v.message)) return { ok: false, error: MESSAGE_HINT }
+
+  const topic = v.topic || 'General inquiry'
   return deliver({
-    subject: `Website inquiry: ${v.topic || 'General'} — ${v.name}`,
+    subject: `New inquiry · ${topic} · ${v.name}`,
     replyTo: v.email || undefined,
-    fields: {
-      Name: v.name,
-      Phone: v.phone,
-      Email: v.email,
-      'Title / Area of Query': v.topic,
-      Details: v.message,
+    email: {
+      kind: 'Website inquiry',
+      heading: `New inquiry from ${v.name}`,
+      topic,
+      name: v.name,
+      phone: contact.phone,
+      email: v.email,
+      rows: [],
+      message: v.message,
+      receivedAt: receivedAt(),
     },
   })
 }
@@ -173,6 +185,10 @@ export async function sendApplication(formData: FormData): Promise<SendResult> {
   }
   const v = parsed.data
   if (v.website) return { ok: true }
+
+  const contact = checkContact(v)
+  if ('error' in contact) return { ok: false, error: contact.error }
+  if (!isHttpUrl(v.link)) return { ok: false, error: LINK_HINT }
 
   if (!(await verifyTurnstile(formData.get('cf-turnstile-response')))) {
     return { ok: false, error: 'Captcha verification failed. Please try again.' }
@@ -198,15 +214,20 @@ export async function sendApplication(formData: FormData): Promise<SendResult> {
   }
 
   return deliver({
-    subject: `Careers application: ${v.role} — ${v.name}`,
+    subject: `New application · ${v.role} · ${v.name}`,
     replyTo: v.email || undefined,
-    fields: {
-      Name: v.name,
-      Phone: v.phone,
-      Email: v.email,
-      'Preferred role / area': v.role,
-      'LinkedIn / CV link': v.link,
-      'CV attached': attachment ? attachment.filename : 'No',
+    email: {
+      kind: 'Careers application',
+      heading: `New application from ${v.name}`,
+      topic: v.role,
+      name: v.name,
+      phone: contact.phone,
+      email: v.email,
+      rows: [
+        ...(v.link ? [{ label: 'Profile / CV link', value: v.link, href: v.link }] : []),
+        { label: 'CV', value: attachment ? `Attached: ${attachment.filename}` : 'Not attached' },
+      ],
+      receivedAt: receivedAt(),
     },
     attachment,
   })

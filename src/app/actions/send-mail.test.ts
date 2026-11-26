@@ -59,10 +59,32 @@ describe('sendInquiry', () => {
 
   it('renders an XSS payload as inert text in the email HTML', async () => {
     const { sendInquiry } = await load()
-    await sendInquiry(form({ ...inquiry, message: `<img src=x onerror=alert(1)> 'q' "d"` }))
+    await sendInquiry(form({ ...inquiry, message: `Please review this <img src=x onerror=alert(1)> 'q' "d" text` }))
     const html = sentBody().html as string
     expect(html).not.toContain('<img')
     expect(html).toContain('&lt;img src=x onerror=alert(1)&gt; &#39;q&#39; &quot;d&quot;')
+  })
+
+  it('rejects the junk submission received on 26 Nov 2026 without sending', async () => {
+    const { sendInquiry } = await load()
+    const junk = { name: 'Rajwardhan Gawde', phone: '+91 983978976', email: 'prasanghilegal@gmail.com', message: "asdfghjkl;'poiuytrewhhjkl" }
+    expect(await sendInquiry(form(junk))).toMatchObject({ ok: false })
+    expect(await sendInquiry(form({ ...junk, email: '' }))).toMatchObject({ ok: false, error: expect.stringMatching(/phone number/) })
+    expect(await sendInquiry(form({ ...junk, phone: '+91 9839789760' }))).toMatchObject({ ok: false, error: expect.stringMatching(/own email/) })
+    expect(await sendInquiry(form({ ...junk, phone: '+91 9839789760', email: '' }))).toMatchObject({ ok: false, error: expect.stringMatching(/describe your matter/) })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('sends a formatted email with clickable phone, reply-to and a plain-text part', async () => {
+    const { sendInquiry } = await load()
+    await sendInquiry(form({ ...inquiry, phone: '+91 98397 89760', topic: 'Family Law', message: 'I need advice on a custody matter in Indore.' }))
+    const body = sentBody()
+    expect(body.subject).toBe('New inquiry · Family Law · Test User')
+    expect(body.reply_to).toBe('test@example.com')
+    expect(body.html).toContain('href="tel:+919839789760"')
+    expect(body.html).toContain('New inquiry from Test User')
+    expect(body.text).toContain('Phone: +91 98397 89760')
+    expect(body.text).toContain('I need advice on a custody matter in Indore.')
   })
 
   it('silently drops honeypot submissions without sending', async () => {
