@@ -29,7 +29,7 @@ export const siteTagline = 'The Legal Ladder'
 export const siteSlogan = 'One Destination for Every Legal Solution'
 
 export const siteDescription =
-  'One Destination for Every Legal Solution. PraSanghi – The Legal Ladder LLP is a full-service, pan-India Advocates LLP at Indore: Supreme Court, High Court and trial-court litigation, hybrid arbitration, corporate advisory and regulatory compliance.'
+  'PraSanghi – The Legal Ladder LLP is an Advocates LLP at Indore, Madhya Pradesh. Areas of practice: Supreme Court, High Court and trial-court litigation, arbitration and mediation, corporate advisory and regulatory compliance.'
 
 // Source: PraSanghi Firm Profile (2026), Contact & Correspondence.
 export const firmContact = {

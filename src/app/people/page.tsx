@@ -11,7 +11,7 @@ import { siteImages } from '@/lib/site-images'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Our Advocates',
-  description: 'The advocates of PraSanghi – The Legal Ladder LLP: Government and Standing Counsel, Senior Associates and Associates across Indore and Madhya Pradesh.',
+  description: 'The advocates of PraSanghi – The Legal Ladder LLP: the Founder, Senior Associates and Associates across Indore and Madhya Pradesh.',
   path: '/people',
 })
 
@@ -80,10 +80,10 @@ export default function PeoplePage() {
         </div>
       </section>
       <CtaBand
-        headline="Consult Our Legal Team"
-        headlineHi="हमारी विधिक टीम से परामर्श करें"
-        ctaLabel="Schedule a Consultation"
-        ctaLabelHi="परामर्श निर्धारित करें"
+        headline="Contact the Firm"
+        headlineHi="फर्म से संपर्क करें"
+        ctaLabel="Contact Us"
+        ctaLabelHi="संपर्क करें"
         ctaHref="/contact"
       />
     </>

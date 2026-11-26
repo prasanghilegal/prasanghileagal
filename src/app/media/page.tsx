@@ -78,8 +78,8 @@ export default function MediaPage() {
             </h2>
             <p className="mt-4 text-body-md text-muted-foreground text-justify hyphens-auto">
               <Bi
-                en="For interviews, expert comment or speaking engagements with our advocates, please write to us."
-                hi="हमारे अधिवक्ताओं से साक्षात्कार, विशेषज्ञ टिप्पणी अथवा वक्तव्य हेतु कृपया हमें लिखें।"
+                en="For interviews, comment or speaking engagements with our advocates, please write to us."
+                hi="हमारे अधिवक्ताओं से साक्षात्कार, टिप्पणी अथवा वक्तव्य हेतु कृपया हमें लिखें।"
               />
             </p>
             <a

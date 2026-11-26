@@ -166,11 +166,11 @@ export const practiceAreaDetails: Record<string, PracticeAreaDetail> = {
     summaryHi:
       'भारत के उच्चतम न्यायालय एवं उच्च न्यायालयों के समक्ष सिविल एवं आपराधिक प्रतिनिधित्व तथा अपीलीय रणनीति।',
     overview: [
-      'PraSanghi appears before the Supreme Court of India and the High Courts in both civil and criminal matters — original, writ and appellate. The founder serves as Government Advocate before the Hon’ble High Court of Madhya Pradesh and has represented the Union of India as its Standing Counsel.',
+      'PraSanghi appears before the Supreme Court of India and the High Courts in both civil and criminal matters — original, writ and appellate.',
       'Matters that rise from the trial court are argued by the same panel of advocates who took the brief, so the court hears counsel who know the record from its first page.',
     ],
     overviewHi: [
-      'प्रासंघी भारत के उच्चतम न्यायालय एवं उच्च न्यायालयों के समक्ष सिविल तथा आपराधिक — मूल, रिट एवं अपीलीय — दोनों प्रकार के मामलों में उपस्थित होता है। संस्थापक माननीय मध्य प्रदेश उच्च न्यायालय में शासकीय अधिवक्ता हैं तथा भारत संघ के स्थायी अधिवक्ता रह चुके हैं।',
+      'प्रासंघी भारत के उच्चतम न्यायालय एवं उच्च न्यायालयों के समक्ष सिविल तथा आपराधिक — मूल, रिट एवं अपीलीय — दोनों प्रकार के मामलों में उपस्थित होता है।',
       'विचारण न्यायालय से उच्चतर न्यायालय तक पहुँचने वाले मामलों की पैरवी अधिवक्ताओं का वही पैनल करता है जिसने ब्रीफ स्वीकार किया था, जिससे न्यायालय के समक्ष ऐसे अधिवक्ता उपस्थित होते हैं जो अभिलेख को उसके प्रथम पृष्ठ से जानते हैं।',
     ],
     specificServices: [
@@ -214,14 +214,14 @@ export const practiceAreaDetails: Record<string, PracticeAreaDetail> = {
       what: 'SLPs, writs, PILs, appeals, revisions, bail and quashing before the higher courts — civil and criminal.',
       when: 'An order needs to be challenged, a fundamental right enforced, or bail sought in a higher court.',
       how: 'The panel of advocates who took your brief argues it — no hand-off between firms.',
-      why: 'Government Advocate–level experience and continuity from the trial court to the highest bench.',
+      why: 'Continuity from the trial court to the highest bench, with the same advocates throughout.',
       where: 'The Supreme Court of India and the High Courts, including all three benches in Madhya Pradesh.',
     },
     quickFactsHi: {
       what: 'उच्चतर न्यायालयों में एसएलपी, रिट, जनहित याचिका, अपील, पुनरीक्षण, जमानत एवं अभिखंडन — सिविल एवं आपराधिक।',
       when: 'किसी आदेश को चुनौती देनी हो, मौलिक अधिकार का प्रवर्तन कराना हो, अथवा उच्चतर न्यायालय से जमानत चाहिए।',
       how: 'जिस पैनल ने आपका ब्रीफ लिया, वही पैरवी करता है — फर्मों के बीच कोई स्थानांतरण नहीं।',
-      why: 'शासकीय अधिवक्ता स्तर का अनुभव एवं विचारण न्यायालय से सर्वोच्च पीठ तक निरंतरता।',
+      why: 'विचारण न्यायालय से सर्वोच्च पीठ तक निरंतरता, आरंभ से अंत तक वही अधिवक्ता।',
       where: 'भारत का उच्चतम न्यायालय एवं उच्च न्यायालय, मध्य प्रदेश की तीनों पीठों सहित।',
     },
     teamSlugs: ['rajwardhan-gawde', 'bhavesh-tiwari', 'pankaj-giri-goswami', 'kavita-sharma'],
@@ -246,8 +246,8 @@ export const practiceAreaDetails: Record<string, PracticeAreaDetail> = {
       'कार्यवाहियाँ माध्यस्थम् एवं सुलह अधिनियम, 1996 तथा मध्यस्थता अधिनियम, 2023 के अंतर्गत संचालित होती हैं, तथा अधिनिर्णयों एवं समझौतों का भारत में एवं विदेश में लागू विधि के अंतर्गत क्रियान्वयन सुनिश्चित किया जाता है।',
     ],
     highlight: {
-      en: 'Our Founder and Senior Associates are proficient in ADR procedure and are empanelled as Arbitrators at reputed ADR institutes, including the Adjudix Dispute Resolution Institute (ADR-i).',
-      hi: 'हमारे संस्थापक एवं वरिष्ठ सहयोगी अधिवक्ता वैकल्पिक विवाद समाधान प्रक्रिया में दक्ष हैं तथा प्रतिष्ठित एडीआर संस्थानों — एडजुडिक्स डिस्प्यूट रिज़ॉल्यूशन इंस्टिट्यूट (एडीआर-आई) सहित — में मध्यस्थों (आर्बिट्रेटर) के पैनल में सम्मिलित हैं।',
+      en: 'Our Founder and Senior Associates are empanelled as Arbitrators at ADR institutes, including the Adjudix Dispute Resolution Institute (ADR-i).',
+      hi: 'हमारे संस्थापक एवं वरिष्ठ सहयोगी अधिवक्ता एडीआर संस्थानों — एडजुडिक्स डिस्प्यूट रिज़ॉल्यूशन इंस्टिट्यूट (एडीआर-आई) सहित — में मध्यस्थों (आर्बिट्रेटर) के पैनल में सम्मिलित हैं।',
     },
     specificServices: [
       'Drafting dispute-resolution, arbitration and Med-Arb clauses',
@@ -310,11 +310,11 @@ export const practiceAreaDetails: Record<string, PracticeAreaDetail> = {
     summaryHi:
       'राज्य एवं केंद्रीय विधियों के अंतर्गत अनुमोदन, अनुज्ञप्तियाँ, पंजीकरण, प्रमाणन एवं सांविधिक दाखिले — स्पष्ट रूप से नामित, आद्योपांत संचालित।',
     overview: [
-      'Compliance work at PraSanghi is carried out with the rigour of litigation: every registration and licence is prepared by advocates who know how it will be examined by the authority — and, if it is ever questioned, by a court.',
+      'Registrations and licences are prepared by advocates, who can also represent the client before the authority or a court if the registration is later questioned.',
       'We identify exactly which approvals a business, institution or individual needs, prepare and file them, follow them through inspection and grant, and keep the renewal calendar so nothing lapses.',
     ],
     overviewHi: [
-      'प्रासंघी में अनुपालन कार्य वाद-विवाद जैसी कठोरता से किया जाता है: प्रत्येक पंजीकरण एवं अनुज्ञप्ति ऐसे अधिवक्ताओं द्वारा तैयार की जाती है जो जानते हैं कि प्राधिकारी — और आवश्यकता पड़ने पर न्यायालय — उसकी परीक्षा किस प्रकार करेगा।',
+      'पंजीकरण एवं अनुज्ञप्तियाँ अधिवक्ताओं द्वारा तैयार की जाती हैं, जो पंजीकरण पर बाद में प्रश्न उठने पर प्राधिकारी अथवा न्यायालय के समक्ष मुवक्किल का प्रतिनिधित्व भी कर सकते हैं।',
       'हम पहचानते हैं कि किसी व्यवसाय, संस्था अथवा व्यक्ति को कौन-से अनुमोदन आवश्यक हैं, उन्हें तैयार कर दाखिल करते हैं, निरीक्षण से स्वीकृति तक अनुसरण करते हैं, तथा नवीनीकरण की समय-सारिणी रखते हैं ताकि कुछ भी व्यपगत न हो।',
     ],
     specificServices: [
@@ -949,10 +949,10 @@ export const practiceAreaDetails: Record<string, PracticeAreaDetail> = {
     summaryHi:
       'रिट एवं संवैधानिक वाद, प्रशासनिक एवं सेवा विवाद, तथा सांविधिक दायित्व — शासन की ओर से एवं शासन के विरुद्ध।',
     overview: [
-      'With counsel who serve as Government Advocate, Standing Counsel and Panel Lawyer for the State, PraSanghi knows administrative action from the inside. We represent government departments and public bodies, and citizens and businesses challenging administrative action, in writ, service, constitutional and statutory matters.',
+      'PraSanghi works on both sides of administrative action. We represent government departments and public bodies, and citizens and businesses challenging administrative action, in writ, service, constitutional and statutory matters.',
     ],
     overviewHi: [
-      'शासकीय अधिवक्ता, स्थायी अधिवक्ता एवं पैनल अधिवक्ता के रूप में कार्यरत अधिवक्ताओं के साथ, प्रासंघी प्रशासनिक कार्यवाही को भीतर से जानता है। हम शासकीय विभागों एवं लोक निकायों, तथा प्रशासनिक कार्यवाही को चुनौती देने वाले नागरिकों एवं व्यवसायों का रिट, सेवा, संवैधानिक एवं सांविधिक मामलों में प्रतिनिधित्व करते हैं।',
+      'प्रासंघी प्रशासनिक कार्यवाही के दोनों पक्षों में कार्य करता है। हम शासकीय विभागों एवं लोक निकायों, तथा प्रशासनिक कार्यवाही को चुनौती देने वाले नागरिकों एवं व्यवसायों का रिट, सेवा, संवैधानिक एवं सांविधिक मामलों में प्रतिनिधित्व करते हैं।',
     ],
     specificServices: [
       'Writ petitions — certiorari, mandamus, prohibition, quo warranto, habeas corpus',
@@ -982,15 +982,15 @@ export const practiceAreaDetails: Record<string, PracticeAreaDetail> = {
     quickFacts: {
       what: 'Writs, service matters and challenges to administrative action.',
       when: 'A government order, tender decision, service action or licence refusal affects you.',
-      how: 'Counsel who represent the State know exactly how such action must be defended — and challenged.',
-      why: 'Government Advocate, Standing Counsel and Panel Lawyer experience in one team.',
+      how: 'Advocates who act on both sides know how such action is defended, and how it is challenged.',
+      why: 'Experience of acting both for government departments and against administrative action, in one team.',
       where: 'High Courts, the Supreme Court and administrative tribunals.',
     },
     quickFactsHi: {
       what: 'रिट, सेवा मामले एवं प्रशासनिक कार्यवाही को चुनौती।',
       when: 'कोई शासकीय आदेश, निविदा निर्णय, सेवा कार्यवाही अथवा अनुज्ञप्ति अस्वीकृति आपको प्रभावित करे।',
-      how: 'शासन का प्रतिनिधित्व करने वाले अधिवक्ता जानते हैं कि ऐसी कार्यवाही की प्रतिरक्षा — और उसे चुनौती — कैसे दी जाती है।',
-      why: 'शासकीय अधिवक्ता, स्थायी अधिवक्ता एवं पैनल अधिवक्ता का अनुभव एक ही टीम में।',
+      how: 'दोनों पक्षों में कार्य करने वाले अधिवक्ता जानते हैं कि ऐसी कार्यवाही की प्रतिरक्षा एवं उसे चुनौती कैसे दी जाती है।',
+      why: 'शासकीय विभागों की ओर से तथा प्रशासनिक कार्यवाही के विरुद्ध — दोनों प्रकार का अनुभव एक ही टीम में।',
       where: 'उच्च न्यायालय, उच्चतम न्यायालय एवं प्रशासनिक अधिकरण।',
     },
     teamSlugs: ['rajwardhan-gawde', 'bhavesh-tiwari', 'pankaj-giri-goswami', 'kavita-sharma'],

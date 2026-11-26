@@ -78,7 +78,6 @@ export function PracticeAreaModal({ item, onOpenChange }: PracticeAreaModalProps
                   ['What', 'क्या', detail.quickFacts.what, detail.quickFactsHi.what],
                   ['When', 'कब', detail.quickFacts.when, detail.quickFactsHi.when],
                   ['How', 'कैसे', detail.quickFacts.how, detail.quickFactsHi.how],
-                  ['Why Us', 'क्यों', detail.quickFacts.why, detail.quickFactsHi.why],
                   ['Where', 'कहाँ', detail.quickFacts.where, detail.quickFactsHi.where],
                 ] as const
               ).map(([labelEn, labelHi, valueEn, valueHi]) => (

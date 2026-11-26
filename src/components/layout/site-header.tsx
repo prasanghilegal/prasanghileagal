@@ -98,7 +98,7 @@ export function SiteHeader() {
               Windows scrollbar) the bar is exactly full. */}
           <Button asChild className="px-3">
             <Link href="/contact">
-              <Bi en="Schedule a Consultation" hi="परामर्श निर्धारित करें" />
+              <Bi en="Contact Us" hi="संपर्क करें" />
             </Link>
           </Button>
           <ThemeToggle />
@@ -158,7 +158,7 @@ export function SiteHeader() {
                   ))}
                 <Button asChild className="mt-4" onClick={() => setMobileOpen(false)}>
                   <Link href="/contact">
-                    <Bi en="Schedule a Consultation" hi="परामर्श निर्धारित करें" />
+                    <Bi en="Contact Us" hi="संपर्क करें" />
                   </Link>
                 </Button>
                 <div className="mt-6 flex items-center justify-between border-t border-border pt-4 sm:hidden">

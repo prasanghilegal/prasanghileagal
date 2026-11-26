@@ -74,13 +74,13 @@ export const people: PersonRecord[] = [
       'साइबर सुरक्षा में डिप्लोमा',
     ],
     bio: [
-      'Rajwardhan Gawde is the Founder and Senior Lead Counsel of PraSanghi – The Legal Ladder LLP. He serves as Government Advocate before the Hon’ble High Court of Madhya Pradesh and has previously represented the Union of India as its Standing Counsel.',
-      'He oversees the firm’s complex writ litigation, state administrative disputes, high-stakes commercial matters and constitutional advocacy, and leads its corporate and dispute-resolution mandates. He is also empanelled as an arbitrator with reputed ADR institutions.',
+      'Rajwardhan Gawde is the Founder and Senior Lead Counsel of PraSanghi – The Legal Ladder LLP.',
+      'He oversees the firm’s writ litigation, state administrative disputes, commercial matters and constitutional advocacy, and leads its corporate and dispute-resolution mandates. He is also empanelled as an arbitrator with ADR institutions.',
       'His academic grounding — an LL.M. in Intellectual Property Rights together with diplomas in Entrepreneurship and Cyber Security — informs the firm’s work for businesses, start-ups and technology clients, where courtroom experience and commercial understanding are needed in equal measure.',
     ],
     bioHi: [
-      'श्री राजवर्धन गावड़े प्रासंघी – द लीगल लैडर एलएलपी के संस्थापक एवं वरिष्ठ प्रमुख अधिवक्ता हैं। आप माननीय मध्य प्रदेश उच्च न्यायालय में शासकीय अधिवक्ता के रूप में कार्यरत हैं तथा पूर्व में भारत संघ के स्थायी अधिवक्ता के रूप में प्रतिनिधित्व कर चुके हैं।',
-      'आप फर्म के जटिल रिट वादों, राज्य प्रशासनिक विवादों, महत्त्वपूर्ण वाणिज्यिक मामलों एवं संवैधानिक पैरवी का पर्यवेक्षण करते हैं, तथा कॉर्पोरेट एवं विवाद-समाधान संबंधी दायित्वों का नेतृत्व करते हैं। आप प्रतिष्ठित वैकल्पिक विवाद समाधान संस्थानों में मध्यस्थ (आर्बिट्रेटर) के रूप में भी सूचीबद्ध हैं।',
+      'श्री राजवर्धन गावड़े प्रासंघी – द लीगल लैडर एलएलपी के संस्थापक एवं वरिष्ठ प्रमुख अधिवक्ता हैं।',
+      'आप फर्म के रिट वादों, राज्य प्रशासनिक विवादों, वाणिज्यिक मामलों एवं संवैधानिक पैरवी का पर्यवेक्षण करते हैं, तथा कॉर्पोरेट एवं विवाद-समाधान संबंधी दायित्वों का नेतृत्व करते हैं। आप वैकल्पिक विवाद समाधान संस्थानों में मध्यस्थ (आर्बिट्रेटर) के रूप में भी सूचीबद्ध हैं।',
       'बौद्धिक संपदा अधिकार में एलएल.एम. तथा उद्यमिता एवं साइबर सुरक्षा में डिप्लोमा — यह शैक्षणिक आधार व्यवसायों, स्टार्ट-अप एवं प्रौद्योगिकी क्षेत्र के मुवक्किलों हेतु फर्म के कार्य को सुदृढ़ करता है, जहाँ न्यायालयीन अनुभव एवं वाणिज्यिक समझ दोनों समान रूप से आवश्यक हैं।',
     ],
   },
@@ -117,11 +117,11 @@ export const people: PersonRecord[] = [
       'माध्यस्थम् (आर्बिट्रेशन) में प्रमाणन',
     ],
     bio: [
-      'Bhavesh Tiwari is a Senior Associate at PraSanghi and a Panel Lawyer for the Government of Madhya Pradesh. He specialises in commercial contracts, corporate governance, constitutional law, arbitration frameworks and consumer litigation defence.',
+      'Bhavesh Tiwari is a Senior Associate at PraSanghi. His practice covers commercial contracts, corporate governance, constitutional law, arbitration frameworks and consumer litigation defence.',
       'With an LL.M. in Constitutional Law and a certification in arbitration, he brings both the drafting discipline of a corporate practice and the procedural command of a litigator to every mandate — from the dispute-resolution clause in a contract to its enforcement before a tribunal.',
     ],
     bioHi: [
-      'श्री भावेश तिवारी प्रासंघी में वरिष्ठ सहयोगी अधिवक्ता तथा मध्य प्रदेश शासन के पैनल अधिवक्ता हैं। आप वाणिज्यिक संविदाओं, कॉर्पोरेट गवर्नेंस, संवैधानिक विधि, माध्यस्थम् संरचनाओं एवं उपभोक्ता वादों में प्रतिरक्षा के विशेषज्ञ हैं।',
+      'श्री भावेश तिवारी प्रासंघी में वरिष्ठ सहयोगी अधिवक्ता हैं। आप वाणिज्यिक संविदाओं, कॉर्पोरेट गवर्नेंस, संवैधानिक विधि, माध्यस्थम् संरचनाओं एवं उपभोक्ता वादों में प्रतिरक्षा के क्षेत्र में कार्य करते हैं।',
       'संवैधानिक विधि में एलएल.एम. एवं माध्यस्थम् में प्रमाणन के साथ, आप प्रत्येक दायित्व में कॉर्पोरेट प्रैक्टिस का प्रारूपण-अनुशासन एवं एक अधिवक्ता की प्रक्रियात्मक दक्षता — दोनों लेकर आते हैं; संविदा के विवाद-समाधान खंड से लेकर अधिकरण के समक्ष उसके प्रवर्तन तक।',
     ],
   },
@@ -148,11 +148,11 @@ export const people: PersonRecord[] = [
       'एलएल.एम. (अध्ययनरत)',
     ],
     bio: [
-      'Pankaj Giri Goswami is a Senior Associate at PraSanghi and Standing Counsel for the Government of Madhya Pradesh. His expertise lies in trial procedure, regulatory mandates, statutory compliance and appellate representation.',
+      'Pankaj Giri Goswami is a Senior Associate at PraSanghi. His practice covers trial procedure, regulatory mandates, statutory compliance and appellate representation.',
       'He handles matters from the trial court through to appeal, giving clients the continuity of one advocate who knows the record from its first page.',
     ],
     bioHi: [
-      'श्री पंकज गिरि गोस्वामी प्रासंघी में वरिष्ठ सहयोगी अधिवक्ता तथा मध्य प्रदेश शासन के स्थायी अधिवक्ता हैं। विचारण प्रक्रिया, नियामक दायित्वों, सांविधिक अनुपालन एवं अपीलीय प्रतिनिधित्व में आपको विशेष दक्षता प्राप्त है।',
+      'श्री पंकज गिरि गोस्वामी प्रासंघी में वरिष्ठ सहयोगी अधिवक्ता हैं। विचारण प्रक्रिया, नियामक दायित्वों, सांविधिक अनुपालन एवं अपीलीय प्रतिनिधित्व के क्षेत्र में आप कार्य करते हैं।',
       'आप विचारण न्यायालय से लेकर अपील तक मामलों का संचालन करते हैं, जिससे मुवक्किल को ऐसे अधिवक्ता की निरंतरता प्राप्त होती है जो अभिलेख को उसके प्रथम पृष्ठ से जानता है।',
     ],
   },
@@ -210,11 +210,11 @@ export const people: PersonRecord[] = [
     credentialsHi: ['कॉर्पोरेट, नियामक एवं वसूली प्रैक्टिस'],
     bio: [
       'Abhishek Mantri is an Associate at PraSanghi, proficient in corporate and regulatory compliance, statutory registrations and the recovery of dues — from demand notices and Section 138 NI Act proceedings to recovery before the appropriate forum.',
-      'He works closely with the firm’s business clients on their day-to-day compliance calendar, ensuring that filings, renewals and notices are handled with the rigour of litigation.',
+      'He works closely with the firm’s business clients on their day-to-day compliance calendar, handling filings, renewals and notices.',
     ],
     bioHi: [
       'श्री अभिषेक मंत्री प्रासंघी में सहयोगी अधिवक्ता हैं तथा कॉर्पोरेट एवं नियामक अनुपालन, सांविधिक पंजीकरण तथा बकाया राशि की वसूली — मांग सूचना एवं परक्राम्य लिखत अधिनियम की धारा 138 की कार्यवाहियों से लेकर उपयुक्त मंच के समक्ष वसूली तक — में दक्ष हैं।',
-      'आप फर्म के व्यावसायिक मुवक्किलों के दैनिक अनुपालन-कार्यक्रम पर निकटता से कार्य करते हैं, ताकि दाखिले, नवीनीकरण एवं सूचनाएँ वाद-विवाद जैसी कठोरता से संपन्न हों।',
+      'आप फर्म के व्यावसायिक मुवक्किलों के दैनिक अनुपालन-कार्यक्रम पर निकटता से कार्य करते हैं, तथा दाखिले, नवीनीकरण एवं सूचनाओं का कार्य देखते हैं।',
     ],
   },
   {

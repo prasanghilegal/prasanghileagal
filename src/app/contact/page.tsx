@@ -34,8 +34,8 @@ export default function ContactPage() {
       <PageBanner
         eyebrow="Contact Us"
         eyebrowHi="संपर्क करें"
-        title="Schedule a Consultation"
-        titleHi="परामर्श निर्धारित करें"
+        title="Contact the Firm"
+        titleHi="फर्म से संपर्क करें"
         image={siteImages.contact}
       />
       <section className="mx-auto max-w-7xl px-6 py-12">

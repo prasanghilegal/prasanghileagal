@@ -11,7 +11,7 @@ import { siteImages } from '@/lib/site-images'
 export const metadata: Metadata = pageMetadata({
   title: 'About Us',
   description:
-    'PraSanghi – The Legal Ladder LLP: a full-service, pan-India Advocates LLP headquartered at Indore. One Destination for Every Legal Solution.',
+    'PraSanghi – The Legal Ladder LLP: an Advocates LLP at Indore, Madhya Pradesh, founded by Adv. Rajwardhan Gawde.',
   path: '/about',
 })
 
@@ -111,20 +111,20 @@ export default function AboutPage() {
         <RevealOnScroll className="flex flex-col gap-5 text-body-lg text-ink-900 text-justify hyphens-auto">
           <p>
             <Bi
-              en="PraSanghi – The Legal Ladder LLP is a full-service, pan-India Advocates LLP that brings the courtroom and the compliance desk under one roof. Founded by Adv. Rajwardhan Gawde, the firm combines litigation before the Apex Legal Forum, the High Courts, trial courts, consumer commissions and tribunals with corporate governance, commercial contracts, regulatory compliance and institutional dispute resolution."
-              hi="प्रासंघी – द लीगल लैडर एलएलपी एक पूर्ण-सेवा, अखिल भारतीय अधिवक्ता एलएलपी है, जो न्यायालय एवं अनुपालन — दोनों को एक ही छत के नीचे लाता है। अधिवक्ता राजवर्धन गावड़े द्वारा स्थापित यह फर्म सर्वोच्च विधिक मंच, उच्च न्यायालयों, विचारण न्यायालयों, उपभोक्ता आयोगों एवं अधिकरणों के समक्ष पैरवी को कॉर्पोरेट गवर्नेंस, वाणिज्यिक संविदाओं, नियामक अनुपालन एवं संस्थागत विवाद समाधान के साथ जोड़ती है।"
+              en="PraSanghi – The Legal Ladder LLP is an Advocates LLP at Indore, founded by Adv. Rajwardhan Gawde. Its practice covers litigation before the Apex Legal Forum, the High Courts, trial courts, consumer commissions and tribunals, along with corporate governance, commercial contracts, regulatory compliance and institutional dispute resolution."
+              hi="प्रासंघी – द लीगल लैडर एलएलपी इंदौर स्थित एक अधिवक्ता एलएलपी है, जिसकी स्थापना अधिवक्ता राजवर्धन गावड़े ने की। यह फर्म सर्वोच्च विधिक मंच, उच्च न्यायालयों, विचारण न्यायालयों, उपभोक्ता आयोगों एवं अधिकरणों के समक्ष पैरवी को कॉर्पोरेट गवर्नेंस, वाणिज्यिक संविदाओं, नियामक अनुपालन एवं संस्थागत विवाद समाधान के साथ जोड़ती है।"
             />
           </p>
           <p>
             <span className="lang-en">
-              The firm is built on a single promise — <strong>One Destination for Every Legal Solution</strong> — and follows one working method on every mandate:{' '}
+              The firm’s motto is <strong>One Destination for Every Legal Solution</strong>, and it follows one working method on every mandate:{' '}
               <strong>Understand, Strategize, Execute and Follow Through</strong>. The name{' '}
               <strong>&ldquo;The Legal Ladder&rdquo;</strong> reflects that method: each matter is
               carried step by step, from first advice through to final resolution and its
               implementation.
             </span>
             <span className="lang-hi">
-              फर्म एक ही संकल्प पर आधारित है — <strong>प्रत्येक विधिक समाधान हेतु एक ही गंतव्य</strong> — तथा प्रत्येक दायित्व में एक ही कार्यपद्धति अपनाती है:{' '}
+              फर्म का ध्येय-वाक्य है <strong>प्रत्येक विधिक समाधान हेतु एक ही गंतव्य</strong>, तथा यह प्रत्येक दायित्व में एक ही कार्यपद्धति अपनाती है:{' '}
               <strong>समझना, रणनीति बनाना, क्रियान्वयन एवं अंत तक अनुसरण</strong>। नाम{' '}
               <strong>&ldquo;द लीगल लैडर&rdquo;</strong> इसी पद्धति को दर्शाता है: प्रत्येक मामला
               प्रथम परामर्श से अंतिम समाधान एवं उसके क्रियान्वयन तक चरणबद्ध रूप से आगे बढ़ाया जाता है।
@@ -178,7 +178,7 @@ export default function AboutPage() {
               <Bi en="Reach" hi="पहुँच" />
             </p>
             <h2 className="mt-2 text-heading-lg font-bold">
-              <Bi en="Pan-India Presence" hi="अखिल भारतीय उपस्थिति" />
+              <Bi en="Associate Advocates" hi="सहयोगी अधिवक्ता" />
             </h2>
             <p className="mt-4 text-body-md text-dark-text-muted text-justify hyphens-auto">
               <Bi

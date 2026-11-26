@@ -32,8 +32,8 @@ export default function PracticeAreasPage() {
       <section className="mx-auto max-w-7xl px-6 py-12">
         <p className="max-w-3xl text-body-lg text-muted-foreground text-justify hyphens-auto">
           <Bi
-            en="One Destination for Every Legal Solution: litigation from the trial court to the Apex Legal Forum, corporate and commercial advisory, regulatory compliance and institutional dispute resolution — every practice area under one roof, each led by named advocates."
-            hi="प्रत्येक विधिक समाधान हेतु एक ही गंतव्य: विचारण न्यायालय से सर्वोच्च विधिक मंच तक वाद, कॉर्पोरेट एवं वाणिज्यिक परामर्श, नियामक अनुपालन एवं संस्थागत विवाद समाधान — प्रत्येक प्रैक्टिस क्षेत्र एक ही छत के नीचे, नामित अधिवक्ताओं के नेतृत्व में।"
+            en="One Destination for Every Legal Solution: litigation from the trial court to the Apex Legal Forum, corporate and commercial advisory, regulatory compliance and institutional dispute resolution — each practice area handled by named advocates."
+            hi="प्रत्येक विधिक समाधान हेतु एक ही गंतव्य: विचारण न्यायालय से सर्वोच्च विधिक मंच तक वाद, कॉर्पोरेट एवं वाणिज्यिक परामर्श, नियामक अनुपालन एवं संस्थागत विवाद समाधान — प्रत्येक प्रैक्टिस क्षेत्र नामित अधिवक्ताओं द्वारा।"
           />
         </p>
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -78,9 +78,9 @@ export default function PracticeAreasPage() {
                   icon: Buildings,
                   label: 'SMEs & Growing Businesses',
                   labelHi: 'एसएमई एवं बढ़ते व्यवसाय',
-                  body: 'The certifications, registrations, and contracts a business needs as it scales, handled with the same rigor as litigation.',
+                  body: 'The certifications, registrations and contracts a business needs as it grows.',
                   bodyHi:
-                    'किसी व्यवसाय के विस्तार के साथ आवश्यक प्रमाणन, पंजीकरण एवं अनुबंध, वाद-विवाद जितनी ही कठोरता से संभाले जाते हैं।',
+                    'किसी व्यवसाय के विस्तार के साथ आवश्यक प्रमाणन, पंजीकरण एवं अनुबंध।',
                 },
                 {
                   icon: Bank,
@@ -98,8 +98,8 @@ export default function PracticeAreasPage() {
       <CtaBand
         headline="Not sure which practice area fits your matter?"
         headlineHi="अपने मामले हेतु उपयुक्त प्रैक्टिस क्षेत्र तय नहीं कर पा रहे?"
-        ctaLabel="Schedule a Consultation"
-        ctaLabelHi="परामर्श निर्धारित करें"
+        ctaLabel="Contact Us"
+        ctaLabelHi="संपर्क करें"
         ctaHref="/contact"
       />
     </>

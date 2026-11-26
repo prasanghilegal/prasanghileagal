@@ -201,10 +201,10 @@ export default async function InsightDetailPage({
         ) : null}
       </article>
       <CtaBand
-        headline="Consult Our Legal Team"
-        headlineHi="हमारी विधिक टीम से परामर्श करें"
-        ctaLabel="Schedule a Consultation"
-        ctaLabelHi="परामर्श निर्धारित करें"
+        headline="Contact the Firm"
+        headlineHi="फर्म से संपर्क करें"
+        ctaLabel="Contact Us"
+        ctaLabelHi="संपर्क करें"
         ctaHref="/contact"
       />
     </>

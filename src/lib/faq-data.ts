@@ -100,9 +100,9 @@ export const homeFaqs: FaqItem[] = [
     question: 'Do you act for government departments and public bodies?',
     questionHi: 'क्या आप शासकीय विभागों एवं लोक निकायों की ओर से कार्य करते हैं?',
     answer:
-      'Yes. Our counsel serve as Government Advocate before the High Court of Madhya Pradesh, as Standing Counsel and Panel Lawyer for the State, and have represented the Union of India — and the firm acts for departments such as the Public Health Engineering Department, M.P.',
+      'Yes. The firm acts for government departments and public bodies, and also for citizens and businesses challenging administrative action.',
     answerHi:
-      'जी हाँ। हमारे अधिवक्ता मध्य प्रदेश उच्च न्यायालय में शासकीय अधिवक्ता, तथा राज्य के स्थायी एवं पैनल अधिवक्ता के रूप में कार्यरत हैं, और भारत संघ का प्रतिनिधित्व कर चुके हैं — तथा फर्म लोक स्वास्थ्य यांत्रिकी विभाग, म.प्र. जैसे विभागों हेतु कार्य करती है।',
+      'जी हाँ। फर्म शासकीय विभागों एवं लोक निकायों हेतु कार्य करती है, तथा प्रशासनिक कार्यवाही को चुनौती देने वाले नागरिकों एवं व्यवसायों का भी प्रतिनिधित्व करती है।',
   },
   {
     question: 'Is what I share with the firm kept confidential?',

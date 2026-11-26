@@ -35,8 +35,8 @@ export function FounderSpotlight({ founder }: FounderSpotlightProps) {
         </p>
         <p className="mt-4 max-w-xl text-body-lg text-muted-foreground text-justify hyphens-auto">
           <Bi
-            en="Government Advocate before the Hon’ble High Court of Madhya Pradesh and former Standing Counsel for the Union of India, Adv. Rajwardhan Gawde founded PraSanghi on a single promise: One Destination for Every Legal Solution. Every matter is argued and advised by the same panel of advocates — from first counsel to final implementation."
-            hi="माननीय मध्य प्रदेश उच्च न्यायालय में शासकीय अधिवक्ता एवं भारत संघ के भूतपूर्व स्थायी अधिवक्ता, अधिवक्ता राजवर्धन गावड़े ने प्रासंघी की स्थापना एक ही संकल्प पर की — प्रत्येक विधिक समाधान हेतु एक ही गंतव्य। प्रत्येक मामले में परामर्श एवं पैरवी प्रारंभ से अंतिम क्रियान्वयन तक अधिवक्ताओं के उसी पैनल द्वारा की जाती है।"
+            en="Adv. Rajwardhan Gawde founded PraSanghi with the motto: One Destination for Every Legal Solution. Every matter is argued and advised by the same panel of advocates — from first counsel to final implementation."
+            hi="अधिवक्ता राजवर्धन गावड़े ने प्रासंघी की स्थापना इस ध्येय-वाक्य के साथ की — प्रत्येक विधिक समाधान हेतु एक ही गंतव्य। प्रत्येक मामले में परामर्श एवं पैरवी प्रारंभ से अंतिम क्रियान्वयन तक अधिवक्ताओं के उसी पैनल द्वारा की जाती है।"
           />
         </p>
         <div className="mt-6 flex flex-wrap gap-4">

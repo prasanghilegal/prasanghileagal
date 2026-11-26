@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/site-config'
 export const metadata: Metadata = pageMetadata({
   title: 'Leadership',
   description:
-    'Adv. Rajwardhan Gawde, Founder & Senior Lead Counsel of PraSanghi – The Legal Ladder LLP; Government Advocate, High Court of Madhya Pradesh.',
+    'Adv. Rajwardhan Gawde, Founder & Senior Lead Counsel of PraSanghi – The Legal Ladder LLP, Indore.',
   path: '/about/leadership',
 })
 

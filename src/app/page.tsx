@@ -5,7 +5,6 @@ import { FounderSpotlight } from "@/components/common/founder-spotlight";
 import { FaqAccordion } from "@/components/common/faq-accordion";
 import { InsightCard } from "@/components/cards/insight-card";
 import { CtaBand } from "@/components/common/cta-band";
-import { TrustedByStrip } from "@/components/common/trusted-by-strip";
 import { DocumentationTree } from "@/components/common/documentation-tree";
 import { ValuesTriad } from "@/components/common/values-triad";
 import { RevealOnScroll } from "@/components/common/reveal-on-scroll";
@@ -34,12 +33,6 @@ export default function HomePage() {
       <JsonLd data={websiteJsonLd()} />
       <PositioningHero />
 
-      <section className="mx-auto max-w-7xl px-6 py-12">
-        <RevealOnScroll>
-          <TrustedByStrip />
-        </RevealOnScroll>
-      </section>
-
       {founder ? (
         <section className="mx-auto max-w-7xl px-6 py-16">
           <RevealOnScroll>
@@ -54,7 +47,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-6 py-16">
         <RevealOnScroll>
           <h2 className="text-heading-lg font-bold text-ink-900">
-            <Bi en="Why Choose PraSanghi" hi="प्रासंघी को क्यों चुनें" />
+            <Bi en="How We Work" hi="हमारी कार्यपद्धति" />
           </h2>
           <span className="mt-3 block h-0.5 w-12 bg-gold-500" aria-hidden="true" />
         </RevealOnScroll>
@@ -63,27 +56,27 @@ export default function HomePage() {
             items={[
               {
                 icon: Buildings,
-                label: "One Firm, Every Forum",
-                labelHi: "एक फर्म, हर फोरम",
-                body: "From the consumer commission and the trial court to the High Courts, the Apex Legal Forum and the arbitral tribunal — one firm, one coordinated strategy.",
+                label: "Courts and Forums",
+                labelHi: "न्यायालय एवं मंच",
+                body: "Consumer commissions, trial courts, tribunals, the High Courts, the Supreme Court of India and arbitral tribunals.",
                 bodyHi:
-                  "उपभोक्ता आयोग एवं विचारण न्यायालय से उच्च न्यायालयों, सर्वोच्च विधिक मंच एवं माध्यस्थम् अधिकरण तक — एक फर्म, एक समन्वित रणनीति।",
+                  "उपभोक्ता आयोग, विचारण न्यायालय, अधिकरण, उच्च न्यायालय, भारत का उच्चतम न्यायालय एवं माध्यस्थम् अधिकरण।",
               },
               {
                 icon: UserFocus,
-                label: "A Named Advocate, Always",
-                labelHi: "सदैव एक नामित अधिवक्ता",
-                body: "Government Advocate–level counsel and a named advocate who stays with your matter from first advice to final implementation.",
+                label: "A Named Advocate for Each Matter",
+                labelHi: "प्रत्येक मामले हेतु एक नामित अधिवक्ता",
+                body: "A named advocate who stays with your matter from first advice to final implementation.",
                 bodyHi:
-                  "शासकीय अधिवक्ता स्तर का परामर्श, तथा एक नामित अधिवक्ता जो प्रथम परामर्श से अंतिम क्रियान्वयन तक आपके मामले के साथ रहता है।",
+                  "एक नामित अधिवक्ता जो प्रथम परामर्श से अंतिम क्रियान्वयन तक आपके मामले के साथ रहता है।",
               },
               {
                 icon: Scales,
-                label: "Litigation-Grade Rigor, Applied to Compliance",
-                labelHi: "अनुपालन में भी वाद-विवाद जैसी कठोरता",
-                body: "Certifications and registrations are prepared with the same discipline PraSanghi brings to a courtroom matter.",
+                label: "Compliance and Registrations",
+                labelHi: "अनुपालन एवं पंजीकरण",
+                body: "Certifications, registrations and statutory filings, prepared and tracked by the firm’s advocates.",
                 bodyHi:
-                  "प्रमाणन एवं पंजीकरण उसी अनुशासन के साथ तैयार किए जाते हैं जो प्रासंघी किसी न्यायालयीन मामले में लाता है।",
+                  "प्रमाणन, पंजीकरण एवं सांविधिक दाखिले, फर्म के अधिवक्ताओं द्वारा तैयार एवं अनुवर्तित।",
               },
             ]}
           />
@@ -123,13 +116,13 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl">
           <RevealOnScroll className="mx-auto max-w-2xl text-center">
             <p className="text-label-eyebrow uppercase tracking-wide text-gold-700">
-              <Bi en="Expert Documentation" hi="विशेषज्ञ प्रलेखन" />
+              <Bi en="Legal Documentation" hi="विधिक प्रलेखन" />
             </p>
             <span className="mx-auto mt-2 block h-0.5 w-12 bg-gold-500" aria-hidden="true" />
             <p className="mt-4 text-body-lg text-muted-foreground">
               <Bi
-                en="The exact documents individuals and businesses need — named specifically, drafted with the same care as a courtroom filing."
-                hi="व्यक्तियों एवं व्यवसायों को आवश्यक ठीक वही दस्तावेज़ — विशेष रूप से नामित, तथा किसी न्यायालयीन दाखिले जितनी ही सावधानी से प्रारूपित।"
+                en="The documents individuals and businesses commonly need, listed by name."
+                hi="व्यक्तियों एवं व्यवसायों को सामान्यतः आवश्यक दस्तावेज़, नाम सहित सूचीबद्ध।"
               />
             </p>
           </RevealOnScroll>
@@ -164,10 +157,10 @@ export default function HomePage() {
       </section>
 
       <CtaBand
-        headline="Consult Our Legal Team"
-        headlineHi="हमारी विधिक टीम से परामर्श करें"
-        ctaLabel="Schedule a Consultation"
-        ctaLabelHi="परामर्श निर्धारित करें"
+        headline="Contact the Firm"
+        headlineHi="फर्म से संपर्क करें"
+        ctaLabel="Contact Us"
+        ctaLabelHi="संपर्क करें"
         ctaHref="/contact"
       />
     </>
